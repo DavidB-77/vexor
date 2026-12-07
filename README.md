@@ -8,9 +8,9 @@
   <a href="https://github.com/DavidB-77/vexor/releases"><img src="https://img.shields.io/github/v/tag/DavidB-77/vexor?label=release&color=38BDF8" alt="latest release tag"></a>
   <a href="https://ziglang.org/"><img src="https://img.shields.io/badge/zig-0.15.2-F7A41D" alt="zig 0.15.2"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="license Apache-2.0"></a>
-  <a href="https://docs.vexornode.xyz/reliability/conformance/"><img src="https://img.shields.io/badge/conformance-85.82%25%20raw%20%C2%B7%2092.74%25%20consensus-brightgreen" alt="conformance: official harness, version-matched"></a>
+  <a href="https://docs.vexornode.xyz/reliability/conformance/"><img src="https://img.shields.io/badge/conformance%20%28Agave%204.2.0--beta.1%29-85.82%25%20raw%20%C2%B7%2092.74%25%20consensus-brightgreen" alt="conformance measured against Agave 4.2.0-beta.1 with the official harness"></a>
   <br>
-  <a href="https://www.validators.app/validators/3J2jADiEoKMaooCQbkyr9aLnjAb5ApDWfVvKgzyK2fbP?network=testnet"><img src="https://img.shields.io/badge/testnet-live%20%C2%B7%20voting-EC4899" alt="live and voting on Solana testnet — independently tracked"></a>
+  <a href="https://www.validators.app/validators/3J2jADiEoKMaooCQbkyr9aLnjAb5ApDWfVvKgzyK2fbP?network=testnet"><img src="https://img.shields.io/badge/testnet-not%20voting%20%C2%B7%20Alpenglow%20in%20progress-lightgrey" alt="Vexor is not voting on testnet right now: the validator is offline and Alpenglow (Votor) support is in progress"></a>
   <a href="https://docs.vexornode.xyz/design/why-byte-faithful/"><img src="https://img.shields.io/badge/deploy%20gate-1%2C992%2F1%2C992%20slots%20byte--identical-brightgreen" alt="every deploy replays 1,992 canonical slots byte-identical"></a>
   <a href="./SECURITY.md"><img src="https://img.shields.io/badge/security-reporting%20policy-8B5CF6" alt="security reporting policy"></a>
   <a href="https://x.com/vexornode"><img src="https://img.shields.io/badge/@vexornode-000000?logo=x&logoColor=white" alt="Vexor Node on X"></a>
@@ -29,6 +29,9 @@
      Post-flip additions worth enrolling for next: OpenSSF Best Practices
      badge (bestpractices.dev self-assessment), codecov once coverage CI
      exists. -->
+<!-- Checked 2026-12-07: the testnet badge is static and says "not voting".
+     Turn it back into a live claim only once Vexor votes on testnet again.
+     The conformance badge names the Agave version it was measured against. -->
 
 An independent, Zig-native Solana validator — **byte-for-byte
 behavior-compatible with the Agave validator** by design. The majority of the
