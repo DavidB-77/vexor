@@ -1,3 +1,7 @@
+//! Derived from Sig (Syndica/sig, Apache-2.0), shared/zksdk/sigma_proofs/grouped_ciphertext/2_handles.zig at
+//! commit c800d1e. The proof logic is Sig's; imports and comments are adapted
+//! for Vexor. See NOTICE and PROVENANCE.md (@prov:zksdk.module-map).
+//!
 //! Grouped-ciphertext (2-handle) validity proof: proves that a Pedersen
 //! commitment `C = x·G + r·H` and TWO ElGamal decrypt handles
 //! `D_1 = r·P_1`, `D_2 = r·P_2` (under `first_pubkey`/`second_pubkey`) all

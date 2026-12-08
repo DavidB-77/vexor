@@ -1,3 +1,7 @@
+//! Derived from Sig (Syndica/sig, Apache-2.0), shared/zksdk/range_proof/ipp.zig at
+//! commit c800d1e. The proof logic is Sig's; imports and comments are adapted
+//! for Vexor. See NOTICE and PROVENANCE.md (@prov:zksdk.module-map).
+//!
 //! Inner-product argument (IPA): the logarithmic-size sub-proof that lets a
 //! Bulletproofs range proof (bulletproofs.zig) compress a linear-size
 //! statement into `O(log n)` group elements.

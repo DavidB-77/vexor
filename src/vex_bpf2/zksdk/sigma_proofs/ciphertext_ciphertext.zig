@@ -1,3 +1,7 @@
+//! Derived from Sig (Syndica/sig, Apache-2.0), shared/zksdk/sigma_proofs/ciphertext_ciphertext.zig at
+//! commit c800d1e. The proof logic is Sig's; imports and comments are adapted
+//! for Vexor. See NOTICE and PROVENANCE.md (@prov:zksdk.module-map).
+//!
 //! Ciphertext-ciphertext-equality sigma proof: proves that two ElGamal
 //! ciphertexts — the first under `first_pubkey`, the second under a
 //! (possibly different) `second_pubkey` — encrypt the SAME amount `x`,

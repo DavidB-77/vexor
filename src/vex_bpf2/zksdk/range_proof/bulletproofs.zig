@@ -1,3 +1,7 @@
+//! Derived from Sig (Syndica/sig, Apache-2.0), shared/zksdk/range_proof/bulletproofs.zig at
+//! commit c800d1e. The proof logic is Sig's; imports and comments are adapted
+//! for Vexor. See NOTICE and PROVENANCE.md (@prov:zksdk.module-map).
+//!
 //! Bulletproofs range proof: proves a set of Pedersen-committed values each
 //! lie in `[0, 2^n)` for their declared bit length, without revealing the
 //! values — the on-chain primitive confidential-transfer amounts use to

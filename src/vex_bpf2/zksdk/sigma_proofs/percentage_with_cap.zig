@@ -1,3 +1,7 @@
+//! Derived from Sig (Syndica/sig, Apache-2.0), shared/zksdk/sigma_proofs/percentage_with_cap.zig at
+//! commit c800d1e. The proof logic is Sig's; imports and comments are adapted
+//! for Vexor. See NOTICE and PROVENANCE.md (@prov:zksdk.module-map).
+//!
 //! Percentage-with-cap sigma proof: proves that a "delta" Pedersen commitment
 //! — computed off-circuit as `delta = percentage·10_000 - base·rate` — is
 //! consistent with whichever of two mutually-exclusive cases actually holds:

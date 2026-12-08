@@ -1,3 +1,7 @@
+//! Derived from Sig (Syndica/sig, Apache-2.0), shared/zksdk/sigma_proofs/pubkey_validity.zig at
+//! commit c800d1e. The proof logic is Sig's; imports and comments are adapted
+//! for Vexor. See NOTICE and PROVENANCE.md (@prov:zksdk.module-map).
+//!
 //! Pubkey-validity sigma proof: proves that an ElGamal public key is
 //! well-formed — i.e. that the prover knows the secret scalar `s` for which
 //! `pubkey = s⁻¹·H` — without revealing `s`. This is a Schnorr-style proof of
