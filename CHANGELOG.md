@@ -14,6 +14,17 @@ in [`PROVENANCE.md`](./PROVENANCE.md) rather than being duplicated here.
 
 ## Unreleased
 
+## 0.9.3-n
+### Validator
+#### Changes
+* Version reporting: the node now reports `0.9.3-n`. Until this release `VEXOR_VERSION` still said `0.9.3-d` and `build.zig.zon` said `0.9.3-c`, so a node built from the tree identified itself as older than the tag it was built from. The version known-answer tests follow the new value. No validator behavior changes in this release.
+
+#### Build
+* Static analysis: a CodeQL workflow now scans the GitHub Actions workflow files and the vendored C (`blst`) on every pull request, on pushes to `main` and weekly. CodeQL has no Zig support, so Zig code stays covered by the known-answer tests and the fuzz harnesses.
+* Fuzzing: a ClusterFuzzLite configuration builds the five fuzz harnesses and runs them for a bounded time on pull requests that touch source or harness code. Zig 0.15.2 cannot emit libFuzzer instrumentation, so the targets are the repository's own fuzz drivers, which mutate inputs without coverage feedback. The driver in `fuzz/runner.zig` now honors `-runs=<n>`, as ClusterFuzzLite's build check requires.
+* Dependencies: `ossf/scorecard-action` 2.5.0, `github/codeql-action/upload-sarif` 4.39.1, `actions/upload-artifact` 7.0.2 and `softprops/action-gh-release` 3.0.3.
+* README: the testnet badge says Vexor is not voting, and the conformance badge names Agave 4.2.0-beta.1, the version it was measured against. The figures (85.82% raw, 92.74% consensus) are unchanged.
+
 ## 0.9.3-m
 ### Validator
 #### Fixed
