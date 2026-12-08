@@ -27,21 +27,12 @@
      Turn it back into a live claim only once Vexor votes on testnet again.
      Conformance is a dated line in the Status paragraph below, not a badge. -->
 
-An independent, Zig-native Solana validator — **byte-for-byte
-behavior-compatible with the Agave validator** by design. The majority of the
-tree is original Vexor work; every ported subsystem is declared in
-[`NOTICE`](./NOTICE) and [`PROVENANCE.md`](./PROVENANCE.md).
+An independent, Zig-native Solana validator, built to match the behavior of
+the Agave validator byte for byte. Architecture and design notes:
+[docs.vexornode.xyz](https://docs.vexornode.xyz/architecture/overview/).
 
-Vexor runs its own pure-Zig cryptography (ed25519, blake3, bn254/alt_bn128,
-poseidon, LtHash — no Firedancer FFI), a Zig sBPF interpreter stack (the
-legacy interpreter was originally ported from Sig and since heavily reworked;
-the vex_bpf2 rebuild is an independent spec-for-spec implementation — see
-`PROVENANCE.md`), a conflict-DAG parallel executor, AF_XDP zero-copy
-networking, and its own VexLedger blockstore.
-
-**Status: testnet-only, 0.9.x pre-production.** Mainnet is out of scope —
-Vexor does not run there. `1.0.0` is reserved for the production-grade
-milestone.
+**Status: testnet-only, 0.9.x pre-production.** Mainnet is out of scope.
+`1.0.0` is reserved for the production-grade milestone.
 
 Conformance (measured 2026-07-19 against Agave 4.2.0-beta.1 with the official
 harness): 85.82% raw, 92.74% consensus. Re-measurement against 4.5.0-rc.1 is
@@ -49,23 +40,14 @@ pending. Details: [conformance](https://docs.vexornode.xyz/reliability/conforman
 
 ## Attribution
 
-Vexor is an **independent implementation, not a fork**, reimplemented from
-scratch using these Apache-2.0 projects as **reference oracles** (not
-compiled-in code) — except where a subsystem is declared a **port** in
-`NOTICE`:
-
-- **[Agave](https://github.com/anza-xyz/agave)** (Anza) — primary reference; no Agave code compiled in.
-- **[Firedancer](https://github.com/firedancer-io/firedancer)** (Jump) — leaf-crypto reference (no C linked); several SVM/networking modules are declared ports.
-- **[Sig](https://github.com/Syndica/sig)** (Syndica) — structure reference; zk-ElGamal and the legacy sBPF interpreter carry declared Sig lineage.
-
-Full provenance: [`NOTICE`](./NOTICE) · [`PROVENANCE.md`](./PROVENANCE.md) ·
-docs site [Attribution & License](https://docs.vexornode.xyz/project/attribution-and-license/).
-
-"Agave", "Firedancer", "Sig", and "Solana" are trademarks of their respective owners.
+Vexor is an independent Zig implementation, checked against Agave as the
+reference client. Some parts began as ports of Apache-2.0 code from Sig and
+Firedancer, and blst is vendored; [`NOTICE`](./NOTICE) and
+[`PROVENANCE.md`](./PROVENANCE.md) list each one.
 
 ## Building
 
-1. Install **Zig 0.15.2** (pinned — other versions are not supported). See
+1. Install **Zig 0.15.2** (pinned, other versions are not supported). See
    [ziglang.org/download](https://ziglang.org/download/).
 2. Clone this repository.
 3. Build:
@@ -75,12 +57,14 @@ docs site [Attribution & License](https://docs.vexornode.xyz/project/attribution
    `-Dprod` bundles the canonical production feature-flag set (each flag
    remains individually overridable, e.g. `-Dprod -Dfec_dedup=false`).
    `-Dpure_zig` is accepted for compatibility with existing recipes but is a
-   no-op — crypto is pure-Zig unconditionally. A production deploy also pins
+   no-op: crypto is pure-Zig unconditionally. A production deploy also pins
    `-Dcpu=znver4` for the target hardware; portable builds (including CI) use
-   the default target or an explicit `-Dcpu=x86_64_v2` baseline — see
+   the default target or an explicit `-Dcpu=x86_64_v2` baseline. See
    `.github/workflows/build.yml`.
 4. Debug builds are unsuitable for testnet use; always build `--release=safe`
    for anything that touches the live cluster.
+
+More on building: [build guide](https://docs.vexornode.xyz/operating/build/).
 
 ## Testing
 
@@ -94,42 +78,12 @@ test-<name>` steps (see `build.zig`) for faster iteration on one area.
 
 ## Live-proven capabilities
 
-Cluster-attested, not benchmarks — full detail, methodology, and citations:
-[What We've Accomplished](https://docs.vexornode.xyz/status/accomplished/).
-
-- **Voting**: ~98.7–99% of the 16-credits/slot Timely-Vote-Credit ceiling
-  while operating, on par with the epoch's top validators.
-- **Block production**: ~97%+ of leader slots/full epoch, 100% while up.
-  Blocks are currently empty; transaction-bearing production is under live
-  testing, not shipped.
-- **Vote execution**: ~1.9–2.0 µs/instruction, ~4.4× faster than the
-  predecessor it replaced, byte-identical over 20M+ live instructions with
-  zero mismatches.
-- **Byte-fidelity gate**: every consensus-affecting change passes an offline
-  golden replay (1,992 canonical slots) bank-hash-identical to the cluster
-  before deploy.
-- **Networking**: AF_XDP zero-copy RX, io_uring snapshot writes, tile/core-
-  pinned architecture.
-
-## Conformance
-
-Measured live against the ecosystem's own
-[`firedancer-io/solana-conformance`](https://github.com/firedancer-io/solana-conformance)
-harness and a **version-matched** Agave reference — not baked-in expected
-outputs. Full methodology, per-family breakdown, and disclosed known gaps:
-[Conformance](https://docs.vexornode.xyz/reliability/conformance/).
-
-- **Instruction corpus** (47,240 fixtures): **85.82% raw**, **92.74%** under
-  the harness's consensus-compatibility mode. `system`, `compute-budget`,
-  `precompile`, and `zk_sdk` pass 100% raw; the gap is dominated by disclosed
-  known gaps (BPF-loader ELF-loading not yet byte-matched) plus error-code/CU
-  encoding differences the consensus mode recovers.
-- **Syscall/crypto corpus** (7,571 fixtures): **99.62% non-known-gap**.
+Cluster-attested results, with methodology and citations, are on the docs
+site: [What We've Accomplished](https://docs.vexornode.xyz/status/accomplished/).
 
 ## Ecosystem
 
-Parts of Vexor are developed and published as standalone libraries, useful on
-their own and open to the same scrutiny as the validator:
+Parts of Vexor are developed and published as standalone libraries:
 
 - [`zbpf`](https://github.com/DavidB-77/zbpf): a standalone sBPF virtual
   machine in Zig, with the ELF loader, verifier, interpreter, syscalls, CPI,
@@ -140,31 +94,12 @@ their own and open to the same scrutiny as the validator:
   accumulator.
 - [`vexor-zig-sdk`](https://github.com/DavidB-77/vexor-zig-sdk): an
   exploratory SDK for writing Solana on-chain programs in Zig, with a
-  constraint DSL, IDL generation, and SPL bindings. Its roadmap starts with a
-  compute-unit-exact program test harness.
+  constraint DSL, IDL generation, and SPL bindings.
 
 ## Hardware
 
-Vexor is developed and operated on a single reference machine: AMD EPYC 9374F
-(32 Zen 4 cores), 512 GB RAM, separate NVMe drives for ledger and snapshots,
-accounts held on a RAM-backed filesystem, and a Mellanox ConnectX-6 Dx NIC
-(AF_XDP receive path). **Minimum requirements have not been characterized** —
-treat the reference configuration as the only proven one. In particular, the
-accounts store currently assumes a large-RAM machine, and the AF_XDP fast path
-assumes a NIC with XDP zero-copy support (there is a standard-socket fallback).
-
-## Acknowledgments
-
-Vexor exists because Agave (Anza), Firedancer (Jump), and Sig (Syndica) were
-built in the open — studying their source is how we learned how a live
-Solana validator really works, and their implementations served as
-reference oracles for byte-for-byte verification. Declared ports/adaptations
-are cited in [`NOTICE`](./NOTICE) and [`PROVENANCE.md`](./PROVENANCE.md);
-everything else is independent, from-scratch work.
-
-Vexor aims to stand alongside the ecosystem's other independent clients,
-such as **[Jito-Solana](https://github.com/jito-foundation/jito-solana)**,
-each taking its own path.
+Developed and run on one reference machine; minimum requirements have not
+been characterized. See [hardware](https://docs.vexornode.xyz/operating/hardware/).
 
 ## License
 
