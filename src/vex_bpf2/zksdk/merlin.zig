@@ -1,3 +1,7 @@
+//! Derived from Sig (Syndica/sig, Apache-2.0), shared/zksdk/merlin.zig at
+//! commit c800d1e. The proof logic is Sig's; imports and comments are adapted
+//! for Vexor. See NOTICE and PROVENANCE.md (@prov:zksdk.module-map).
+//!
 //! Merlin transcripts: a Strobe-128 (over Keccak-f[1600]) sponge construction that
 //! turns an interactive sigma/range-proof protocol into a non-interactive one via
 //! Fiat-Shamir. Every value a proof commits to — points, scalars, ciphertexts,

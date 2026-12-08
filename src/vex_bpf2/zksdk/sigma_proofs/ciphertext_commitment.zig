@@ -1,3 +1,7 @@
+//! Derived from Sig (Syndica/sig, Apache-2.0), shared/zksdk/sigma_proofs/ciphertext_commitment.zig at
+//! commit c800d1e. The proof logic is Sig's; imports and comments are adapted
+//! for Vexor. See NOTICE and PROVENANCE.md (@prov:zksdk.module-map).
+//!
 //! Ciphertext-commitment-equality sigma proof: proves that an ElGamal
 //! ciphertext and a separate Pedersen commitment both encode the SAME amount
 //! `x`, without revealing `x`, the ElGamal secret key `s`, or the commitment's

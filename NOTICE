@@ -53,10 +53,25 @@ applied in detail to the crypto stack).
 
   • Sig — Syndica  (Syndica/sig), Apache-2.0.
       Three distinct kinds of lineage:
-      (a) The zk-ElGamal proof subsystem (src/vex_bpf2/zksdk/) is a Vexor
-          re-implementation of Sig's, written from scratch in native Zig.
-          It is not a copy of Sig's code and carries no Sig copyright.
-          Details in PROVENANCE.md (@prov:zksdk.module-map).
+      (a) The zk-ElGamal proof files under src/vex_bpf2/zksdk/ are DERIVED
+          FROM Sig (Syndica/sig, Apache-2.0, commit c800d1e, shared/zksdk/):
+          the proof logic is Sig's, with imports and comments adapted for
+          Vexor. Measured against Sig c800d1e, 93% to 99% of each file's code
+          lines (comments and whitespace removed) are identical. The twelve
+          files are elgamal.zig, pedersen.zig, merlin.zig,
+          range_proof/bulletproofs.zig, range_proof/ipp.zig,
+          sigma_proofs/{ciphertext_ciphertext, ciphertext_commitment,
+          percentage_with_cap, pubkey_validity, zero_ciphertext}.zig and
+          sigma_proofs/grouped_ciphertext/{2_handles, 3_handles}.zig. Each
+          of them carries a header naming this lineage. Sig's license is the
+          Apache License 2.0, the same license as this repository's LICENSE;
+          Sig publishes no NOTICE file and no per-file copyright lines at
+          that commit, so there is no further Sig notice text to reproduce.
+          The remaining files of that directory are Vexor's own: zksdk.zig,
+          zk_elgamal_types.zig, std14.zig, range_proof/table.zig and
+          ed25519.zig (Vexor's own multi-scalar multiplication, in place of
+          Sig's straus/pippenger). Details in PROVENANCE.md
+          (@prov:zksdk.module-map).
       (b) The legacy sBPF interpreter (src/vex_bpf/vm.zig +
           vm_interpreter.zig) was originally ported from Sig's
           src/vm/{interpreter,memory,sbpf,elf}.zig and has since been

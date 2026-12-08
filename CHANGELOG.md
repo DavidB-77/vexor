@@ -13,6 +13,9 @@ per-file behavior provenance against upstream Agave, Firedancer, and Sig lives
 in [`PROVENANCE.md`](./PROVENANCE.md) rather than being duplicated here.
 
 ## Unreleased
+### Programs
+#### Changes
+* ZK ElGamal Proof program: correction to the 0.9.3-l entry that called `src/vex_bpf2/zksdk/` a from-scratch re-implementation of Sig's. Twelve proof files there are derived from Sig (Apache-2.0, commit c800d1e), with imports and comments adapted; 93% to 99% of each file's code lines match Sig. `NOTICE`, `PROVENANCE.md` and the file headers now say so.
 
 ## 0.9.3-n
 ### Validator

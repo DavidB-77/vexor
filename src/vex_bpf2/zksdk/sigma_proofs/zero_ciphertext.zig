@@ -1,3 +1,7 @@
+//! Derived from Sig (Syndica/sig, Apache-2.0), shared/zksdk/sigma_proofs/zero_ciphertext.zig at
+//! commit c800d1e. The proof logic is Sig's; imports and comments are adapted
+//! for Vexor. See NOTICE and PROVENANCE.md (@prov:zksdk.module-map).
+//!
 //! Zero-ciphertext sigma proof: proves an ElGamal ciphertext encrypts the
 //! scalar `0` under `pubkey`, without decrypting it or revealing the opening.
 //! Used, e.g., to prove an account's confidential balance is zero before
