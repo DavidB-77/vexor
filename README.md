@@ -6,20 +6,14 @@
 
 <p align="center">
   <a href="https://github.com/DavidB-77/vexor/releases"><img src="https://img.shields.io/github/v/tag/DavidB-77/vexor?label=release&color=38BDF8" alt="latest release tag"></a>
-  <a href="https://ziglang.org/"><img src="https://img.shields.io/badge/zig-0.15.2-F7A41D" alt="zig 0.15.2"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="license Apache-2.0"></a>
-  <a href="https://docs.vexornode.xyz/reliability/conformance/"><img src="https://img.shields.io/badge/conformance%20%28Agave%204.2.0--beta.1%29-85.82%25%20raw%20%C2%B7%2092.74%25%20consensus-brightgreen" alt="conformance measured against Agave 4.2.0-beta.1 with the official harness"></a>
-  <br>
+  <a href="https://github.com/DavidB-77/vexor/actions/workflows/build.yml"><img src="https://github.com/DavidB-77/vexor/actions/workflows/build.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="https://www.validators.app/validators/3J2jADiEoKMaooCQbkyr9aLnjAb5ApDWfVvKgzyK2fbP?network=testnet"><img src="https://img.shields.io/badge/testnet-not%20voting%20%C2%B7%20Alpenglow%20in%20progress-lightgrey" alt="Vexor is not voting on testnet right now: the validator is offline and Alpenglow (Votor) support is in progress"></a>
-  <a href="https://docs.vexornode.xyz/design/why-byte-faithful/"><img src="https://img.shields.io/badge/deploy%20gate-1%2C992%2F1%2C992%20slots%20byte--identical-brightgreen" alt="every deploy replays 1,992 canonical slots byte-identical"></a>
-  <a href="./SECURITY.md"><img src="https://img.shields.io/badge/security-reporting%20policy-8B5CF6" alt="security reporting policy"></a>
-  <a href="https://x.com/vexornode"><img src="https://img.shields.io/badge/@vexornode-000000?logo=x&logoColor=white" alt="Vexor Node on X"></a>
-  <a href="https://vexornode.xyz"><img src="https://img.shields.io/badge/vexornode.xyz-website-3EC5FF" alt="vexornode.xyz"></a>
-  <br>
-  <a href="https://github.com/DavidB-77/vexor/actions/workflows/build.yml"><img src="https://github.com/DavidB-77/vexor/actions/workflows/build.yml/badge.svg?branch=main" alt="build"></a>
-  <a href="https://github.com/DavidB-77/vexor/actions/workflows/test.yml"><img src="https://github.com/DavidB-77/vexor/actions/workflows/test.yml/badge.svg?branch=main" alt="test"></a>
-  <a href="https://github.com/DavidB-77/vexor/actions/workflows/lint.yml"><img src="https://github.com/DavidB-77/vexor/actions/workflows/lint.yml/badge.svg?branch=main" alt="lint"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="license Apache-2.0"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/DavidB-77/vexor"><img src="https://api.scorecard.dev/projects/github.com/DavidB-77/vexor/badge" alt="OpenSSF Scorecard"></a>
+</p>
+
+<p align="center">
+  <a href="https://vexornode.xyz">Website</a> · <a href="https://x.com/vexornode">X</a> · <a href="./SECURITY.md">Security policy</a>
 </p>
 
 <!-- Badge policy: every badge above states something true and verifiable today.
@@ -31,7 +25,7 @@
      exists. -->
 <!-- Checked 2026-12-07: the testnet badge is static and says "not voting".
      Turn it back into a live claim only once Vexor votes on testnet again.
-     The conformance badge names the Agave version it was measured against. -->
+     Conformance is a dated line in the Status paragraph below, not a badge. -->
 
 An independent, Zig-native Solana validator — **byte-for-byte
 behavior-compatible with the Agave validator** by design. The majority of the
@@ -48,6 +42,10 @@ networking, and its own VexLedger blockstore.
 **Status: testnet-only, 0.9.x pre-production.** Mainnet is out of scope —
 Vexor does not run there. `1.0.0` is reserved for the production-grade
 milestone.
+
+Conformance (measured 2026-07-19 against Agave 4.2.0-beta.1 with the official
+harness): 85.82% raw, 92.74% consensus. Re-measurement against 4.5.0-rc.1 is
+pending. Details: [conformance](https://docs.vexornode.xyz/reliability/conformance/).
 
 ## Attribution
 
