@@ -31,7 +31,7 @@ jobs:
         uses: google/clusterfuzzlite/actions/build_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
         with:
           language: c++
-          sanitizer: address
+          sanitizer: undefined
 
       - name: Run fuzzers
         uses: google/clusterfuzzlite/actions/run_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
@@ -39,5 +39,5 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           fuzz-seconds: 300
           mode: ${{ github.event_name == 'pull_request' && 'code-change' || 'batch' }}
-          sanitizer: address
+          sanitizer: undefined
           output-sarif: false
