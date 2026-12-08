@@ -14,6 +14,8 @@
 //! Accepts (and honors) the libFuzzer-style flags the task's bounded run uses:
 //!   -max_total_time=<seconds>   stop after this many seconds (default 60)
 //!   -rss_limit_mb=<mb>          per-child address-space rlimit (default 2048)
+//!   -runs=<n>                   stop after this many executions (default: no limit)
+//! Other libFuzzer-style flags (-timeout, -seed, ...) are accepted and ignored.
 //! plus one positional seed-corpus directory.
 const std = @import("std");
 const target = @import("target_harness");
@@ -30,9 +32,10 @@ pub const panic = std.debug.simple_panic;
 
 const max_input_len: usize = 4096;
 
-fn parseArgs() struct { max_total_time: u64, rss_limit_mb: u64, corpus_dir: ?[]const u8 } {
+fn parseArgs() struct { max_total_time: u64, rss_limit_mb: u64, max_runs: u64, corpus_dir: ?[]const u8 } {
     var max_total_time: u64 = 60;
     var rss_limit_mb: u64 = 2048;
+    var max_runs: u64 = std.math.maxInt(u64);
     var corpus_dir: ?[]const u8 = null;
 
     var it = std.process.args();
@@ -42,11 +45,13 @@ fn parseArgs() struct { max_total_time: u64, rss_limit_mb: u64, corpus_dir: ?[]c
             max_total_time = std.fmt.parseInt(u64, arg["-max_total_time=".len..], 10) catch max_total_time;
         } else if (std.mem.startsWith(u8, arg, "-rss_limit_mb=")) {
             rss_limit_mb = std.fmt.parseInt(u64, arg["-rss_limit_mb=".len..], 10) catch rss_limit_mb;
+        } else if (std.mem.startsWith(u8, arg, "-runs=")) {
+            max_runs = std.fmt.parseInt(u64, arg["-runs=".len..], 10) catch max_runs;
         } else if (arg.len > 0 and arg[0] != '-') {
             corpus_dir = arg;
         }
     }
-    return .{ .max_total_time = max_total_time, .rss_limit_mb = rss_limit_mb, .corpus_dir = corpus_dir };
+    return .{ .max_total_time = max_total_time, .rss_limit_mb = rss_limit_mb, .max_runs = max_runs, .corpus_dir = corpus_dir };
 }
 
 fn loadSeeds(allocator: std.mem.Allocator, dir_path: ?[]const u8) std.ArrayListUnmanaged([]u8) {
@@ -160,7 +165,7 @@ pub fn main() !void {
         .{ meta.harness_name, args.max_total_time, args.rss_limit_mb, seeds.items.len },
     );
 
-    while (timer.read() < budget_ns) {
+    while (timer.read() < budget_ns and execs < args.max_runs) {
         const len = mutate(random, seeds.items, &scratch);
         const input = scratch[0..len];
 
